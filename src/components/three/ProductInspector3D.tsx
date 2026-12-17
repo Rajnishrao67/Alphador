@@ -2,30 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { RotateCcw, Sparkles, Sun, Moon } from "lucide-react";
+import { RotateCcw, Sparkles, Sun, Moon, ZoomIn, ZoomOut } from "lucide-react";
 import type { Perfume } from "@/data/perfumes";
 import { createStudioEnvironment } from "@/lib/three/flaconFactory";
-import { buildPerfumeWorld } from "@/lib/three/worldBuilders";
+import { buildAtmosphericWorld } from "@/lib/three/worldBuilders";
 
-type StudioMood = "aura" | "noir" | "golden";
+type StudioMood = "crimson" | "noir" | "white";
 
 export default function ProductInspector3D({ perfume }: { perfume: Perfume }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [mood, setMood] = useState<StudioMood>("aura");
-  const [autoSpin, setAutoSpin] = useState(true);
-  const dragRef = useRef({ active: false, lastX: 0, lastY: 0, yaw: 0.25, pitch: -0.05 });
-  const moodRef = useRef<StudioMood>(mood);
-  const autoSpinRef = useRef<boolean>(autoSpin);
 
-  useEffect(() => {
-    moodRef.current = mood;
-  }, [mood]);
+  const [mood, setMood] = useState<StudioMood>("crimson");
+  const [zoomed, setZoomed] = useState(false);
+  const [tilt, setTilt] = useState({ yaw: 0, pitch: 0 });
+  const dragRef = useRef({ active: false, lastX: 0, lastY: 0, yaw: 0, pitch: 0 });
 
-  useEffect(() => {
-    autoSpinRef.current = autoSpin;
-  }, [autoSpin]);
-
+  // WebGL ambient 3D world behind the real isolated transparent bottle
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
@@ -40,7 +33,6 @@ export default function ProductInspector3D({ perfume }: { perfume: Perfume }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
 
     const envTex = createStudioEnvironment(renderer);
     const scene = new THREE.Scene();
@@ -49,25 +41,18 @@ export default function ProductInspector3D({ perfume }: { perfume: Perfume }) {
     const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
     camera.position.z = 9.8;
 
-    const key = new THREE.DirectionalLight(0xfff8ee, 1.4);
+    const key = new THREE.DirectionalLight(0xffffff, 1.3);
     key.position.set(4, 5, 6);
     scene.add(key);
 
-    const rim = new THREE.PointLight(perfume.visual.lightHex, 4.5, 22);
+    const rim = new THREE.PointLight(perfume.visual.lightHex, 4.2, 22);
     rim.position.set(-4, 1.2, -1.5);
     scene.add(rim);
 
-    const accentFill = new THREE.PointLight(0xc9a45c, 2.2, 18);
-    accentFill.position.set(4, -2, 2);
-    scene.add(accentFill);
-
-    const holder = new THREE.Group();
-    const bottle = new THREE.Group();
     const backdrop = new THREE.Group();
-    holder.add(bottle);
-    scene.add(holder, backdrop);
+    scene.add(backdrop);
 
-    const animate = buildPerfumeWorld(perfume.id, bottle, backdrop);
+    const animate = buildAtmosphericWorld(perfume.id, backdrop);
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
@@ -81,44 +66,12 @@ export default function ProductInspector3D({ perfume }: { perfume: Perfume }) {
     ro.observe(container);
 
     let rafId = 0;
-    let smoothYaw = dragRef.current.yaw;
-    let smoothPitch = dragRef.current.pitch;
-
     const loop = (ms: number) => {
       rafId = requestAnimationFrame(loop);
       const t = ms * 0.001;
-
-      if (autoSpinRef.current && !dragRef.current.active) {
-        dragRef.current.yaw += 0.004;
-      }
-
-      smoothYaw += (dragRef.current.yaw - smoothYaw) * 0.12;
-      smoothPitch += (dragRef.current.pitch - smoothPitch) * 0.12;
-
-      holder.rotation.set(smoothPitch, smoothYaw, 0);
-
-      // Update studio lighting mood dynamically
-      if (moodRef.current === "noir") {
-        key.intensity = 0.7;
-        rim.intensity = 5.5;
-        rim.color.setHex(perfume.visual.lightHex);
-        accentFill.intensity = 0.6;
-      } else if (moodRef.current === "golden") {
-        key.intensity = 1.65;
-        rim.intensity = 4.2;
-        rim.color.setHex(0xdcb464);
-        accentFill.intensity = 3.2;
-      } else {
-        key.intensity = 1.35;
-        rim.intensity = 4.5;
-        rim.color.setHex(perfume.visual.lightHex);
-        accentFill.intensity = 2.0;
-      }
-
-      animate(0.35 + Math.sin(t * 0.2) * 0.15, t);
+      animate(0.35 + Math.sin(t * 0.25) * 0.15, t);
       renderer.render(scene, camera);
     };
-
     rafId = requestAnimationFrame(loop);
 
     return () => {
@@ -138,13 +91,20 @@ export default function ProductInspector3D({ perfume }: { perfume: Perfume }) {
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
+    if (!dragRef.current.active) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      setTilt({ yaw: nx * 24, pitch: -ny * 16 });
+      return;
+    }
     const dx = e.clientX - dragRef.current.lastX;
     const dy = e.clientY - dragRef.current.lastY;
     dragRef.current.lastX = e.clientX;
     dragRef.current.lastY = e.clientY;
-    dragRef.current.yaw += dx * 0.01;
-    dragRef.current.pitch = Math.max(-0.55, Math.min(0.55, dragRef.current.pitch + dy * 0.008));
+    dragRef.current.yaw = Math.max(-36, Math.min(36, dragRef.current.yaw + dx * 0.25));
+    dragRef.current.pitch = Math.max(-22, Math.min(22, dragRef.current.pitch - dy * 0.2));
+    setTilt({ yaw: dragRef.current.yaw, pitch: dragRef.current.pitch });
   };
 
   const handlePointerUp = () => {
@@ -152,9 +112,25 @@ export default function ProductInspector3D({ perfume }: { perfume: Perfume }) {
   };
 
   const resetPose = () => {
-    dragRef.current.yaw = 0.2;
-    dragRef.current.pitch = -0.05;
+    dragRef.current.yaw = 0;
+    dragRef.current.pitch = 0;
+    setTilt({ yaw: 0, pitch: 0 });
+    setZoomed(false);
   };
+
+  const bgGradient =
+    mood === "white"
+      ? "radial-gradient(circle at 50% 45%, rgba(255,255,255,0.22), rgba(15,15,16,0.96) 65%)"
+      : mood === "noir"
+      ? "radial-gradient(circle at 50% 45%, rgba(255,255,255,0.06), #030303 68%)"
+      : "radial-gradient(circle at 50% 45%, rgba(217,30,54,0.28), #050505 70%)";
+
+  const bottleGlow =
+    mood === "white"
+      ? "drop-shadow(0 30px 55px rgba(255,255,255,0.24)) drop-shadow(0 18px 36px rgba(0,0,0,0.95))"
+      : mood === "noir"
+      ? "drop-shadow(0 30px 55px rgba(0,0,0,0.98))"
+      : "drop-shadow(0 28px 60px rgba(217,30,54,0.42)) drop-shadow(0 18px 38px rgba(0,0,0,0.95))";
 
   return (
     <div
@@ -163,68 +139,97 @@ export default function ProductInspector3D({ perfume }: { perfume: Perfume }) {
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className="relative h-[480px] w-full cursor-grab overflow-hidden border border-[#f1ece2]/10 bg-[#070605] active:cursor-grabbing sm:h-[580px] lg:h-[650px]"
-      style={{ background: perfume.visual.ambientBg }}
+      onPointerLeave={() => {
+        if (!dragRef.current.active) setTilt({ yaw: 0, pitch: 0 });
+      }}
+      className="relative flex h-[480px] w-full cursor-grab items-center justify-center overflow-hidden border border-white/15 bg-[#050505] active:cursor-grabbing sm:h-[580px] lg:h-[650px]"
+      style={{ background: bgGradient }}
     >
-      <canvas ref={canvasRef} className="h-full w-full touch-none" />
+      {/* Ambient 3D WebGL Particles & Geometry */}
+      <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full" />
 
-      {/* Subtle studio reticle */}
-      <div className="pointer-events-none absolute inset-x-0 top-5 flex items-center justify-between px-6 text-[10px] uppercase tracking-[0.28em] text-[#f1ece2]/60">
-        <span>3D Atelier · Drag To Orbit</span>
+      {/* Real Isolated 3D-Perspective Bottle Cutout (No Background) */}
+      <div
+        className="pointer-events-none relative z-10 flex h-full w-full items-center justify-center p-10 transition-transform duration-300 ease-out"
+        style={{
+          perspective: "1200px",
+        }}
+      >
+        <div
+          className="animate-slow-float relative flex h-[76%] w-full max-w-[380px] items-center justify-center transition-transform duration-200 ease-out"
+          style={{
+            transform: `rotateX(${tilt.pitch}deg) rotateY(${tilt.yaw}deg) scale(${zoomed ? 1.18 : 1})`,
+            transformStyle: "preserve-3d",
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={perfume.cutoutImage}
+            alt={`${perfume.name} isolated bottle`}
+            className="max-h-full max-w-full select-none object-contain"
+            style={{ filter: bottleGlow }}
+          />
+        </div>
+      </div>
+
+      {/* Top HUD */}
+      <div className="pointer-events-none absolute inset-x-0 top-5 z-20 flex items-center justify-between px-6 text-[10px] uppercase tracking-[0.28em] text-white/70">
+        <span>3D Perspective Studio · Drag To Tilt</span>
         <span>{perfume.volume} · Extrait de Parfum</span>
       </div>
 
       {/* Studio Control Bar */}
-      <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2 border border-[#f1ece2]/12 bg-[#050505]/75 px-4 py-2.5 backdrop-blur-md">
+      <div className="absolute inset-x-4 bottom-4 z-20 flex flex-wrap items-center justify-between gap-2 border border-white/15 bg-[#050505]/85 px-4 py-2.5 backdrop-blur-md">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setMood("aura")}
+            onClick={() => setMood("crimson")}
             className={`flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] transition ${
-              mood === "aura"
-                ? "bg-[#c9a45c] text-[#050505]"
-                : "text-[#f1ece2]/70 hover:text-[#f1ece2]"
+              mood === "crimson"
+                ? "bg-[#d91e36] text-white font-medium"
+                : "text-white/70 hover:text-white"
             }`}
           >
-            <Sparkles className="h-3 w-3" /> Aura
+            <Sparkles className="h-3 w-3" /> Crimson
           </button>
           <button
             type="button"
             onClick={() => setMood("noir")}
             className={`flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] transition ${
               mood === "noir"
-                ? "bg-[#c9a45c] text-[#050505]"
-                : "text-[#f1ece2]/70 hover:text-[#f1ece2]"
+                ? "bg-white text-[#050505] font-medium"
+                : "text-white/70 hover:text-white"
             }`}
           >
             <Moon className="h-3 w-3" /> Noir
           </button>
           <button
             type="button"
-            onClick={() => setMood("golden")}
+            onClick={() => setMood("white")}
             className={`flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] transition ${
-              mood === "golden"
-                ? "bg-[#c9a45c] text-[#050505]"
-                : "text-[#f1ece2]/70 hover:text-[#f1ece2]"
+              mood === "white"
+                ? "bg-white text-[#050505] font-medium"
+                : "text-white/70 hover:text-white"
             }`}
           >
-            <Sun className="h-3 w-3" /> 24K Gold
+            <Sun className="h-3 w-3" /> Spotlight
           </button>
         </div>
 
         <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.2em]">
           <button
             type="button"
-            onClick={() => setAutoSpin((s) => !s)}
-            className="text-[#f1ece2]/75 transition hover:text-[#c9a45c]"
+            onClick={() => setZoomed((z) => !z)}
+            className="flex items-center gap-1 text-white/75 transition hover:text-[#d91e36]"
           >
-            {autoSpin ? "Pause Spin" : "Auto Spin"}
+            {zoomed ? <ZoomOut className="h-3 w-3" /> : <ZoomIn className="h-3 w-3" />}
+            {zoomed ? "1.0x" : "Zoom"}
           </button>
           <button
             type="button"
             onClick={resetPose}
             aria-label="Reset 3D view"
-            className="flex items-center gap-1 text-[#f1ece2]/75 transition hover:text-[#c9a45c]"
+            className="flex items-center gap-1 text-white/75 transition hover:text-[#d91e36]"
           >
             <RotateCcw className="h-3 w-3" /> Reset
           </button>

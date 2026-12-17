@@ -36,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${bodoni.variable} ${jost.variable} antialiased`}>
-      <body className="min-h-screen bg-[#050505] text-[#f1ece2] font-sans selection:bg-[#c9a45c]/30">
+      <body className="min-h-screen bg-[#050505] text-white font-sans selection:bg-[#d91e36]/35">
         <StoreProvider>{children}</StoreProvider>
       </body>
     </html>

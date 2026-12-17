@@ -59,25 +59,25 @@ export default function VideoShowcase() {
   return (
     <section
       id="cinema"
-      className="relative z-20 border-t border-[#f1ece2]/10 bg-[#050505] px-[6vw] py-24 sm:py-32"
+      className="relative z-20 border-t border-white/10 bg-[#050505] px-[6vw] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-[1360px]">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.34em] text-[#c9a45c]">
+            <p className="text-[11px] uppercase tracking-[0.34em] text-[#d91e36]">
               Maison Cinema &amp; Campaign
             </p>
-            <h2 className="mt-3 font-serif text-4xl font-normal leading-tight sm:text-5xl lg:text-6xl">
+            <h2 className="mt-3 font-serif text-4xl font-normal leading-tight text-white sm:text-5xl lg:text-6xl">
               The Spirit of the Lion
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#9b958a]">
-            Crafted in small batches at Extrait de Parfum concentration. Every flacon is a sculpted artifact—heavy crystal, faceted diamond crowns, and rare resins that linger past dawn.
+          <p className="max-w-md text-sm leading-relaxed text-[#9f9a9a]">
+            Crafted in small batches at Extrait de Parfum concentration. Heavy sculpted crystal, crimson fire, and rare resins that linger past dawn.
           </p>
         </div>
 
         {/* Widescreen Hero Cinema Film */}
-        <div className="relative mt-12 overflow-hidden border border-[#c9a45c]/25 bg-[#090807]">
+        <div className="relative mt-12 overflow-hidden border border-[#d91e36]/35 bg-[#090808]">
           <div className="relative aspect-[16/9] w-full max-h-[680px]">
             <video
               ref={videoRef}
@@ -89,18 +89,17 @@ export default function VideoShowcase() {
               className="h-full w-full object-cover"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/40" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050505]/70 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050505]/75 via-transparent to-transparent" />
 
-            {/* Overlay story */}
             <div className="absolute bottom-6 left-6 right-6 flex flex-col justify-between gap-4 sm:bottom-10 sm:left-10 sm:right-10 sm:flex-row sm:items-end">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.3em] text-[#c9a45c]">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#d91e36]">
                   Official Film · Alpha Collection
                 </p>
-                <h3 className="mt-1.5 font-serif text-2xl text-[#f1ece2] sm:text-4xl">
+                <h3 className="mt-1.5 font-serif text-2xl text-white sm:text-4xl">
                   SCARFACE — The Throne After Midnight
                 </h3>
-                <p className="mt-2 max-w-lg text-xs text-[#f1ece2]/75 sm:text-sm">
+                <p className="mt-2 max-w-lg text-xs text-white/75 sm:text-sm">
                   Saffron, smoked rose petals, dried plum, leather resin &amp; royal oud.
                 </p>
               </div>
@@ -110,7 +109,7 @@ export default function VideoShowcase() {
                   type="button"
                   onClick={togglePlay}
                   aria-label={playing ? "Pause film" : "Play film"}
-                  className="inline-flex h-10 w-10 items-center justify-center border border-[#f1ece2]/25 bg-[#050505]/75 text-[#f1ece2] backdrop-blur-md transition hover:border-[#c9a45c] hover:text-[#c9a45c]"
+                  className="inline-flex h-10 w-10 items-center justify-center border border-white/25 bg-[#050505]/75 text-white backdrop-blur-md transition hover:border-[#d91e36] hover:text-[#d91e36]"
                 >
                   {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                 </button>
@@ -118,13 +117,13 @@ export default function VideoShowcase() {
                   type="button"
                   onClick={toggleMute}
                   aria-label={muted ? "Unmute film" : "Mute film"}
-                  className="inline-flex h-10 w-10 items-center justify-center border border-[#f1ece2]/25 bg-[#050505]/75 text-[#f1ece2] backdrop-blur-md transition hover:border-[#c9a45c] hover:text-[#c9a45c]"
+                  className="inline-flex h-10 w-10 items-center justify-center border border-white/25 bg-[#050505]/75 text-white backdrop-blur-md transition hover:border-[#d91e36] hover:text-[#d91e36]"
                 >
                   {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                 </button>
                 <Link
                   href="/products/scarface"
-                  className="inline-flex items-center gap-2 border border-[#c9a45c] bg-[#c9a45c]/15 px-5 py-2.5 text-[11px] uppercase tracking-[0.22em] text-[#f1ece2] backdrop-blur-md transition hover:bg-[#c9a45c] hover:text-[#050505]"
+                  className="inline-flex items-center gap-2 border border-[#d91e36] bg-[#d91e36] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white transition hover:bg-white hover:text-[#050505] hover:border-white"
                 >
                   Inspect Scarface 3D <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -139,7 +138,7 @@ export default function VideoShowcase() {
             <Link
               key={frame.title}
               href={`/products/${frame.slug}`}
-              className="group relative overflow-hidden border border-[#f1ece2]/10 bg-[#0b0a09] transition hover:border-[#c9a45c]/50"
+              className="group relative overflow-hidden border border-white/10 bg-[#0b0a0a] transition hover:border-[#d91e36]/60"
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <Image
@@ -148,13 +147,13 @@ export default function VideoShowcase() {
                   fill
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/30 to-transparent" />
               </div>
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="text-[10px] uppercase tracking-[0.24em] text-[#c9a45c]">
+                <p className="text-[10px] uppercase tracking-[0.24em] text-[#d91e36]">
                   {frame.title}
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#f1ece2]/80">
+                <p className="mt-1.5 text-xs leading-relaxed text-white/85">
                   {frame.caption}
                 </p>
               </div>

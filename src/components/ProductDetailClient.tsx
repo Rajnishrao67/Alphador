@@ -20,17 +20,17 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
   const halfPrice = Math.round(perfume.price * 0.5).toLocaleString("en-IN");
 
   return (
-    <div className="min-h-screen bg-[#050505] pt-28 text-[#f1ece2]">
+    <div className="min-h-screen bg-[#050505] pt-28 text-white">
       <div className="mx-auto max-w-[1380px] px-[5vw] py-10">
         {/* Top Breadcrumb */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/#vault"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#9b958a] transition hover:text-[#c9a45c]"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#9f9a9a] transition hover:text-[#d91e36]"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to The Maison
           </Link>
-          <span className="text-[11px] uppercase tracking-[0.28em] text-[#c9a45c]">
+          <span className="text-[11px] uppercase tracking-[0.28em] text-[#d91e36]">
             {perfume.collection} · {perfume.volume}
           </span>
         </div>
@@ -45,19 +45,19 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
                 onClick={() => setViewMode("3d")}
                 className={`inline-flex items-center gap-1.5 border px-4 py-2 text-[10px] uppercase tracking-[0.22em] transition ${
                   viewMode === "3d"
-                    ? "border-[#c9a45c] bg-[#c9a45c] text-[#050505] font-medium"
-                    : "border-[#f1ece2]/15 text-[#f1ece2]/75 hover:border-[#c9a45c]"
+                    ? "border-[#d91e36] bg-[#d91e36] text-white font-medium"
+                    : "border-white/20 text-white/75 hover:border-[#d91e36]"
                 }`}
               >
-                <Box className="h-3.5 w-3.5" /> Interactive 3D Flacon
+                <Box className="h-3.5 w-3.5" /> 3D Bottle Studio
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("photo")}
                 className={`inline-flex items-center gap-1.5 border px-4 py-2 text-[10px] uppercase tracking-[0.22em] transition ${
                   viewMode === "photo"
-                    ? "border-[#c9a45c] bg-[#c9a45c] text-[#050505] font-medium"
-                    : "border-[#f1ece2]/15 text-[#f1ece2]/75 hover:border-[#c9a45c]"
+                    ? "border-[#d91e36] bg-[#d91e36] text-white font-medium"
+                    : "border-white/20 text-white/75 hover:border-[#d91e36]"
                 }`}
               >
                 <Camera className="h-3.5 w-3.5" /> Official Bottle Shot
@@ -68,8 +68,8 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
                   onClick={() => setViewMode("campaign")}
                   className={`inline-flex items-center gap-1.5 border px-4 py-2 text-[10px] uppercase tracking-[0.22em] transition ${
                     viewMode === "campaign"
-                      ? "border-[#c9a45c] bg-[#c9a45c] text-[#050505] font-medium"
-                      : "border-[#f1ece2]/15 text-[#f1ece2]/75 hover:border-[#c9a45c]"
+                      ? "border-[#d91e36] bg-[#d91e36] text-white font-medium"
+                      : "border-white/20 text-white/75 hover:border-[#d91e36]"
                   }`}
                 >
                   <Sparkles className="h-3.5 w-3.5" />{" "}
@@ -81,7 +81,7 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
             {viewMode === "3d" ? (
               <ProductInspector3D perfume={perfume} />
             ) : viewMode === "photo" ? (
-              <div className="relative h-[480px] w-full overflow-hidden border border-[#f1ece2]/10 bg-[#080706] sm:h-[580px] lg:h-[650px]">
+              <div className="relative h-[480px] w-full overflow-hidden border border-white/15 bg-[#080707] sm:h-[580px] lg:h-[650px]">
                 <Image
                   src={perfume.image}
                   alt={perfume.name}
@@ -91,7 +91,7 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
                 />
               </div>
             ) : (
-              <div className="relative h-[480px] w-full overflow-hidden border border-[#f1ece2]/10 bg-[#080706] sm:h-[580px] lg:h-[650px]">
+              <div className="relative h-[480px] w-full overflow-hidden border border-white/15 bg-[#080707] sm:h-[580px] lg:h-[650px]">
                 {perfume.slug === "scarface" ? (
                   <video
                     src="/media/editorial/alphador-film.mp4"
@@ -117,40 +117,37 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
           {/* Right: Olfactory Profile & Acquisition */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <p
-                className="text-[11px] uppercase tracking-[0.32em]"
-                style={{ color: perfume.visual.accent }}
-              >
+              <p className="text-[11px] uppercase tracking-[0.32em] text-[#d91e36]">
                 {perfume.concentration} · {perfume.subtitle}
               </p>
-              <h1 className="mt-2 font-serif text-4xl font-normal tracking-wide sm:text-5xl">
+              <h1 className="mt-2 font-serif text-4xl font-normal tracking-wide text-white sm:text-5xl">
                 {perfume.name}
               </h1>
-              <p className="mt-2 text-xs uppercase tracking-[0.24em] text-[#c9a45c]">
+              <p className="mt-2 text-xs uppercase tracking-[0.24em] text-white/75">
                 {perfume.tagline}
               </p>
-              <p className="mt-4 font-serif text-lg italic leading-relaxed text-[#f1ece2]/85">
+              <p className="mt-4 font-serif text-lg italic leading-relaxed text-white/90">
                 &ldquo;{perfume.poeticLine}&rdquo;
               </p>
 
               {/* Price & Pre-book Banner */}
-              <div className="mt-6 border-y border-[#f1ece2]/10 py-5">
-                <div className="flex items-baseline gap-4">
-                  <span className="font-serif text-3xl text-[#f1ece2]">
+              <div className="mt-6 border-y border-white/10 py-5">
+                <div className="flex flex-wrap items-baseline gap-4">
+                  <span className="font-serif text-3xl text-white">
                     Rs. {perfume.priceFormatted}
                   </span>
-                  <span className="border border-[#c9a45c]/40 bg-[#c9a45c]/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-[#e6c67e]">
+                  <span className="border border-[#d91e36]/50 bg-[#d91e36]/15 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-white">
                     Pre-Book Rs. {halfPrice} · Code DANGEROUS50
                   </span>
                 </div>
 
                 {/* Purchase controls */}
                 <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <div className="inline-flex items-center border border-[#f1ece2]/20 bg-[#0b0a09]">
+                  <div className="inline-flex items-center border border-white/25 bg-[#0b0a0a]">
                     <button
                       type="button"
                       onClick={() => setQty((q) => Math.max(1, q - 1))}
-                      className="px-3.5 py-3 text-sm text-[#f1ece2]/75 hover:text-[#c9a45c]"
+                      className="px-3.5 py-3 text-sm text-white/75 hover:text-[#d91e36]"
                     >
                       −
                     </button>
@@ -158,7 +155,7 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
                     <button
                       type="button"
                       onClick={() => setQty((q) => q + 1)}
-                      className="px-3.5 py-3 text-sm text-[#f1ece2]/75 hover:text-[#c9a45c]"
+                      className="px-3.5 py-3 text-sm text-white/75 hover:text-[#d91e36]"
                     >
                       +
                     </button>
@@ -167,7 +164,7 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
                   <button
                     type="button"
                     onClick={() => addToBag(perfume.slug, qty)}
-                    className="inline-flex flex-1 items-center justify-center gap-2 bg-[#c9a45c] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-[#050505] transition hover:bg-[#e6c67e]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 bg-[#d91e36] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-white transition hover:bg-white hover:text-[#050505]"
                   >
                     <ShoppingBag className="h-4 w-4" /> Add to Velvet Bag
                   </button>
@@ -176,7 +173,7 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
                     href={perfume.officialUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 border border-[#f1ece2]/20 px-4 py-3.5 text-[10px] uppercase tracking-[0.2em] text-[#f1ece2]/80 transition hover:border-[#c9a45c] hover:text-[#c9a45c]"
+                    className="inline-flex items-center justify-center gap-1.5 border border-white/25 px-4 py-3.5 text-[10px] uppercase tracking-[0.2em] text-white/85 transition hover:border-[#d91e36] hover:text-[#d91e36]"
                     title="View on Alphador.in"
                   >
                     Official <ExternalLink className="h-3.5 w-3.5" />
@@ -185,28 +182,28 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
               </div>
 
               {/* Telemetry Specs */}
-              <div className="mt-6 grid grid-cols-3 gap-3 border-b border-[#f1ece2]/10 pb-6">
-                <div className="border border-[#f1ece2]/10 bg-[#0b0a09] p-3">
-                  <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#9b958a]">
-                    <Clock className="h-3 w-3 text-[#c9a45c]" /> Longevity
+              <div className="mt-6 grid grid-cols-3 gap-3 border-b border-white/10 pb-6">
+                <div className="border border-white/10 bg-[#0b0a0a] p-3">
+                  <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#9f9a9a]">
+                    <Clock className="h-3 w-3 text-[#d91e36]" /> Longevity
                   </div>
-                  <p className="mt-1.5 text-xs font-medium text-[#f1ece2]">
+                  <p className="mt-1.5 text-xs font-medium text-white">
                     {perfume.longevityHours}
                   </p>
                 </div>
-                <div className="border border-[#f1ece2]/10 bg-[#0b0a09] p-3">
-                  <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#9b958a]">
-                    <Wind className="h-3 w-3 text-[#c9a45c]" /> Sillage
+                <div className="border border-white/10 bg-[#0b0a0a] p-3">
+                  <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#9f9a9a]">
+                    <Wind className="h-3 w-3 text-[#d91e36]" /> Sillage
                   </div>
-                  <p className="mt-1.5 text-xs font-medium text-[#f1ece2]">
+                  <p className="mt-1.5 text-xs font-medium text-white">
                     {perfume.sillage.split("·")[0].trim()}
                   </p>
                 </div>
-                <div className="border border-[#f1ece2]/10 bg-[#0b0a09] p-3">
-                  <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#9b958a]">
-                    <Flame className="h-3 w-3 text-[#c9a45c]" /> Intensity
+                <div className="border border-white/10 bg-[#0b0a0a] p-3">
+                  <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#9f9a9a]">
+                    <Flame className="h-3 w-3 text-[#d91e36]" /> Intensity
                   </div>
-                  <p className="mt-1.5 text-xs font-medium text-[#f1ece2]">
+                  <p className="mt-1.5 text-xs font-medium text-white">
                     {perfume.intensity}/10 Extrait
                   </p>
                 </div>
@@ -214,49 +211,49 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
 
               {/* Olfactory Note Pyramid */}
               <div className="mt-6 space-y-4">
-                <p className="text-[11px] uppercase tracking-[0.3em] text-[#c9a45c]">
+                <p className="text-[11px] uppercase tracking-[0.3em] text-[#d91e36]">
                   Olfactory Architecture
                 </p>
 
-                <div className="space-y-3 border border-[#f1ece2]/10 bg-[#0a0908] p-4">
+                <div className="space-y-3 border border-white/10 bg-[#0a0909] p-4">
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.24em] text-[#9b958a]">
+                    <p className="text-[10px] uppercase tracking-[0.24em] text-[#9f9a9a]">
                       Top Notes · Opening Spark
                     </p>
-                    <p className="mt-1 text-sm text-[#f1ece2]">{perfume.notes.top.join(" · ")}</p>
+                    <p className="mt-1 text-sm text-white">{perfume.notes.top.join(" · ")}</p>
                   </div>
-                  <div className="border-t border-[#f1ece2]/10 pt-3">
-                    <p className="text-[10px] uppercase tracking-[0.24em] text-[#9b958a]">
+                  <div className="border-t border-white/10 pt-3">
+                    <p className="text-[10px] uppercase tracking-[0.24em] text-[#9f9a9a]">
                       Heart Notes · The Soul
                     </p>
-                    <p className="mt-1 text-sm text-[#f1ece2]">{perfume.notes.heart.join(" · ")}</p>
+                    <p className="mt-1 text-sm text-white">{perfume.notes.heart.join(" · ")}</p>
                   </div>
-                  <div className="border-t border-[#f1ece2]/10 pt-3">
-                    <p className="text-[10px] uppercase tracking-[0.24em] text-[#9b958a]">
+                  <div className="border-t border-white/10 pt-3">
+                    <p className="text-[10px] uppercase tracking-[0.24em] text-[#9f9a9a]">
                       Base Notes · Final Gravitas
                     </p>
-                    <p className="mt-1 text-sm text-[#f1ece2]">{perfume.notes.base.join(" · ")}</p>
+                    <p className="mt-1 text-sm text-white">{perfume.notes.base.join(" · ")}</p>
                   </div>
                 </div>
               </div>
 
               {/* Story & Wearer */}
-              <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#9b958a]">
+              <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#9f9a9a]">
                 <div>
-                  <h2 className="text-[10px] uppercase tracking-[0.26em] text-[#f1ece2]">
+                  <h2 className="text-[10px] uppercase tracking-[0.26em] text-white">
                     The Story
                   </h2>
                   <p className="mt-1.5">{perfume.story}</p>
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <h3 className="text-[10px] uppercase tracking-[0.24em] text-[#f1ece2]">
+                    <h3 className="text-[10px] uppercase tracking-[0.24em] text-white">
                       The Wearer
                     </h3>
                     <p className="mt-1 text-xs">{perfume.wearer}</p>
                   </div>
                   <div>
-                    <h3 className="text-[10px] uppercase tracking-[0.24em] text-[#f1ece2]">
+                    <h3 className="text-[10px] uppercase tracking-[0.24em] text-white">
                       Ideal For
                     </h3>
                     <p className="mt-1 text-xs">{perfume.idealFor}</p>
@@ -268,17 +265,17 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
         </div>
 
         {/* Related Extraits */}
-        <section className="mt-24 border-t border-[#f1ece2]/10 pt-14">
+        <section className="mt-24 border-t border-white/10 pt-14">
           <div className="flex items-end justify-between">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[#c9a45c]">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#d91e36]">
                 Continue Exploring
               </p>
-              <h2 className="mt-1 font-serif text-3xl">Companion Creations</h2>
+              <h2 className="mt-1 font-serif text-3xl text-white">Companion Creations</h2>
             </div>
             <Link
               href="/#vault"
-              className="text-xs uppercase tracking-[0.22em] text-[#9b958a] hover:text-[#c9a45c]"
+              className="text-xs uppercase tracking-[0.22em] text-[#9f9a9a] hover:text-[#d91e36]"
             >
               View All 10 →
             </Link>
@@ -289,25 +286,22 @@ export default function ProductDetailClient({ perfume }: { perfume: Perfume }) {
               <Link
                 key={item.slug}
                 href={`/products/${item.slug}`}
-                className="group border border-[#f1ece2]/10 bg-[#0b0a09] p-4 transition hover:border-[#c9a45c]/50"
+                className="group border border-white/10 bg-[#0b0a0a] p-4 transition hover:border-[#d91e36]/60"
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#f1ece2]/10">
-                  <Image
-                    src={item.image}
+                <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden border border-white/10 bg-[#050505] p-5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.cutoutImage}
                     alt={item.name}
-                    fill
-                    className="object-cover transition duration-500 group-hover:scale-105"
+                    className="max-h-full max-w-full object-contain transition duration-500 group-hover:scale-105"
                   />
                 </div>
-                <p
-                  className="mt-3 text-[10px] uppercase tracking-[0.22em]"
-                  style={{ color: item.visual.accent }}
-                >
+                <p className="mt-3 text-[10px] uppercase tracking-[0.22em] text-[#d91e36]">
                   {item.collection}
                 </p>
                 <div className="mt-1 flex items-baseline justify-between">
-                  <h3 className="font-serif text-xl">{item.name}</h3>
-                  <span className="text-xs text-[#9b958a]">Rs. {item.priceFormatted}</span>
+                  <h3 className="font-serif text-xl text-white">{item.name}</h3>
+                  <span className="text-xs text-[#9f9a9a]">Rs. {item.priceFormatted}</span>
                 </div>
               </Link>
             ))}

@@ -35,6 +35,7 @@ export interface Perfume {
     base: string[];
   };
   image: string;
+  cutoutImage: string;
   campaignImage?: string;
   officialUrl: string;
   featuredChapter: boolean;
@@ -87,6 +88,7 @@ export const PERFUMES: Perfume[] = [
       base: ["Incense Wood", "Dark Patchouli", "Amber Tar", "Sandalwood", "Clean Musk"],
     },
     image: "/media/products/scarface.jpg",
+    cutoutImage: "/media/cutouts/scarface.png",
     campaignImage: "/media/editorial/campaign-1.png",
     officialUrl: "https://www.alphador.in/products/scarface",
     featuredChapter: true,
@@ -135,6 +137,7 @@ export const PERFUMES: Perfume[] = [
       base: ["Vanilla Bourbon", "Caramelized Sugar", "Cashmere Woods", "Amber", "Skin Musk"],
     },
     image: "/media/products/addyction.png",
+    cutoutImage: "/media/cutouts/addyction.png",
     officialUrl: "https://www.alphador.in/products/addyction",
     featuredChapter: true,
     chapterOrder: 2,
@@ -182,6 +185,7 @@ export const PERFUMES: Perfume[] = [
       base: ["Sugared Patchouli", "Brown Sugar", "Amber", "Royal Oud", "Smoky Leather", "Musk"],
     },
     image: "/media/products/lethal-dose.jpg",
+    cutoutImage: "/media/cutouts/lethal-dose.png",
     officialUrl: "https://www.alphador.in/products/lethal-dose",
     featuredChapter: true,
     chapterOrder: 3,
@@ -228,6 +232,7 @@ export const PERFUMES: Perfume[] = [
       base: ["Pink Pepper", "Vetiver", "Cedarwood", "Cypriol", "Benzoin", "Ambergris Accord", "Musk"],
     },
     image: "/media/products/vortex.jpg",
+    cutoutImage: "/media/cutouts/vortex.png",
     officialUrl: "https://www.alphador.in/products/vortex",
     featuredChapter: true,
     chapterOrder: 4,
@@ -273,6 +278,7 @@ export const PERFUMES: Perfume[] = [
       base: ["Clean Patchouli", "Vetiver", "Cedar", "Ambergris Accord", "White Musk"],
     },
     image: "/media/products/regal-voyage.jpg",
+    cutoutImage: "/media/cutouts/regal-voyage.png",
     officialUrl: "https://www.alphador.in/products/regal-voyage",
     featuredChapter: true,
     chapterOrder: 5,
@@ -319,6 +325,7 @@ export const PERFUMES: Perfume[] = [
       base: ["Cambodian Oud Accord", "Sandalwood", "Amber", "Patchouli", "Tonka Bean"],
     },
     image: "/media/products/assassin.jpg",
+    cutoutImage: "/media/cutouts/assassin.png",
     officialUrl: "https://www.alphador.in/products/assassin",
     featuredChapter: true,
     chapterOrder: 6,
@@ -367,6 +374,7 @@ export const PERFUMES: Perfume[] = [
       base: ["Whipped Vanilla", "Cashmere Woods", "Benzoin", "Glowing Amber", "Skin Musk"],
     },
     image: "/media/products/velvet-vanilla.jpg",
+    cutoutImage: "/media/cutouts/velvet-vanilla.png",
     campaignImage: "/media/editorial/hero-banner.png",
     officialUrl: "https://www.alphador.in/products/velvet-vanilla",
     featuredChapter: false,
@@ -413,6 +421,7 @@ export const PERFUMES: Perfume[] = [
       base: ["Vanilla", "Amber Woods", "Cashmere Musk", "Soft Cedar"],
     },
     image: "/media/products/eclipse.jpg",
+    cutoutImage: "/media/cutouts/eclipse.png",
     campaignImage: "/media/editorial/campaign-3.png",
     officialUrl: "https://www.alphador.in/products/eclipse",
     featuredChapter: false,
@@ -459,6 +468,7 @@ export const PERFUMES: Perfume[] = [
       base: ["Oud Accord", "Patchouli", "Benzoin", "Cistus", "Vanilla", "Akigalawood"],
     },
     image: "/media/products/adrenaline-oud.jpg",
+    cutoutImage: "/media/cutouts/adrenaline-oud.png",
     officialUrl: "https://www.alphador.in/products/adrenaline-oud",
     featuredChapter: false,
     moods: ["oud", "power", "electric"],
@@ -504,6 +514,7 @@ export const PERFUMES: Perfume[] = [
       base: ["Benzoin", "Labdanum", "Opoponax", "Vanilla", "Birch", "Oud", "Sandalwood", "Amber Musk"],
     },
     image: "/media/products/aura.jpg",
+    cutoutImage: "/media/cutouts/aura.png",
     campaignImage: "/media/editorial/campaign-2.png",
     officialUrl: "https://www.alphador.in/products/aura",
     featuredChapter: false,

@@ -2,12 +2,12 @@
 
 :root {
   --black: #050505;
-  --obsidian: #0a0908;
-  --ivory: #f1ece2;
-  --gold: #c9a45c;
-  --gold-bright: #e6c67e;
-  --mute: #9b958a;
-  --border-subtle: rgba(241, 236, 226, 0.1);
+  --obsidian: #0a0909;
+  --ivory: #ffffff;
+  --crimson: #d91e36;
+  --crimson-deep: #9e0b1f;
+  --mute: #9f9a9a;
+  --border-subtle: rgba(255, 255, 255, 0.12);
 }
 
 @theme inline {
@@ -38,22 +38,19 @@ body {
 }
 
 ::selection {
-  background: rgba(201, 164, 92, 0.3);
-  color: #f1ece2;
+  background: rgba(217, 30, 54, 0.35);
+  color: #ffffff;
 }
 
-/* Custom subtle film grain */
 .film-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
   background-size: 3px 3px;
 }
 
-/* Luxury gold shimmer hairline */
-.gold-hairline {
-  background: linear-gradient(90deg, transparent, rgba(201, 164, 92, 0.55), transparent);
+.crimson-hairline {
+  background: linear-gradient(90deg, transparent, rgba(217, 30, 54, 0.75), transparent);
 }
 
-/* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -61,10 +58,10 @@ body {
   background: #050505;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(201, 164, 92, 0.35);
+  background: rgba(217, 30, 54, 0.45);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(201, 164, 92, 0.65);
+  background: rgba(217, 30, 54, 0.8);
 }
 
 @keyframes slowFloat {
@@ -74,15 +71,6 @@ body {
   }
   50% {
     transform: translateY(-8px);
-  }
-}
-
-@keyframes shimmerSweep {
-  0% {
-    transform: translateX(-120%);
-  }
-  100% {
-    transform: translateX(220%);
   }
 }
 
