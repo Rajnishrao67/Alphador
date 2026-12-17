@@ -44,18 +44,18 @@ export default function CollectionVault() {
           </button>
         </div>
 
-        {/* Filter Controls */}
-        <div className="mt-10 flex flex-col justify-between gap-4 border-y border-white/10 py-5 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap gap-2">
+        {/* Filter Controls (horizontally scrollable on mobile) */}
+        <div className="mt-8 flex flex-col justify-between gap-4 border-y border-white/10 py-4 sm:mt-10 sm:py-5 lg:flex-row lg:items-center">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:pb-0">
             {COLLECTIONS.map((col) => (
               <button
                 key={col.id}
                 type="button"
                 onClick={() => setActiveCollection(col.id)}
-                className={`border px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition ${
+                className={`shrink-0 border px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition ${
                   activeCollection === col.id
                     ? "border-[#d91e36] bg-[#d91e36] text-white font-medium"
-                    : "border-white/15 text-white/75 hover:border-[#d91e36]"
+                    : "glass-pill text-white/80 hover:border-[#d91e36]"
                 }`}
               >
                 {col.label}
@@ -63,8 +63,8 @@ export default function CollectionVault() {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-[10px] uppercase tracking-[0.24em] text-[#9f9a9a]">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
+            <span className="mr-1 shrink-0 text-[10px] uppercase tracking-[0.24em] text-[#9f9a9a]">
               Profile:
             </span>
             {(["all", "men", "women", "unisex"] as const).map((aud) => (
@@ -72,7 +72,7 @@ export default function CollectionVault() {
                 key={aud}
                 type="button"
                 onClick={() => setAudienceFilter(aud)}
-                className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] transition ${
+                className={`shrink-0 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] transition ${
                   audienceFilter === aud
                     ? "border border-white bg-white text-[#050505] font-medium"
                     : "text-[#9f9a9a] hover:text-white"
@@ -89,7 +89,7 @@ export default function CollectionVault() {
           {filtered.map((perfume) => (
             <article
               key={perfume.slug}
-              className="group flex flex-col justify-between border border-white/10 bg-[#0b0a0a] transition duration-500 hover:border-[#d91e36]/70"
+              className="glass-panel group flex flex-col justify-between transition duration-500 hover:-translate-y-1 hover:border-[#d91e36]/75"
             >
               <div>
                 <Link

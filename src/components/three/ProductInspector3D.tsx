@@ -83,6 +83,7 @@ export default function ProductInspector3D({ perfume }: { perfume: Perfume }) {
   }, [perfume]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") return;
     if ((e.target as HTMLElement).closest("button, a")) return;
     dragRef.current.active = true;
     dragRef.current.lastX = e.clientX;
@@ -142,7 +143,7 @@ export default function ProductInspector3D({ perfume }: { perfume: Perfume }) {
       onPointerLeave={() => {
         if (!dragRef.current.active) setTilt({ yaw: 0, pitch: 0 });
       }}
-      className="relative flex h-[480px] w-full cursor-grab items-center justify-center overflow-hidden border border-white/15 bg-[#050505] active:cursor-grabbing sm:h-[580px] lg:h-[650px]"
+      className="relative flex h-[400px] w-full touch-pan-y cursor-grab items-center justify-center overflow-hidden border border-white/15 bg-[#050505] active:cursor-grabbing sm:h-[540px] lg:h-[640px]"
       style={{ background: bgGradient }}
     >
       {/* Ambient 3D WebGL Particles & Geometry */}
@@ -179,7 +180,7 @@ export default function ProductInspector3D({ perfume }: { perfume: Perfume }) {
       </div>
 
       {/* Studio Control Bar */}
-      <div className="absolute inset-x-4 bottom-4 z-20 flex flex-wrap items-center justify-between gap-2 border border-white/15 bg-[#050505]/85 px-4 py-2.5 backdrop-blur-md">
+      <div className="glass-panel absolute inset-x-3 bottom-3 z-20 flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-2.5">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
